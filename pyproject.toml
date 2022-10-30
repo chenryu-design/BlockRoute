@@ -1,0 +1,20 @@
+[project]
+name = "blockroute"
+version = "0.0.1"
+description = "Tiny CLI to inspect simple workflow graphs from YAML files."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jun Hu" },
+]
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+blockroute = "blockroute.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
