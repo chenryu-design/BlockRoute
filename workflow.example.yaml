@@ -1,0 +1,14 @@
+blocks:
+  fetch_data:
+    description: Download raw metrics from the upstream service.
+  normalize:
+    description: Clean up and normalize the payload.
+  compute_stats:
+    description: Compute basic statistics for quick inspection.
+  export_json:
+    description: Dump results to a JSON file.
+edges:
+  - [fetch_data, normalize]
+  - [normalize, compute_stats]
+  - [compute_stats, export_json]
+
