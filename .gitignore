@@ -1,7 +1,6 @@
-__pycache__/
-.venv/
-*.pyc
-.DS_Store
 dist/
+__pycache__/
 build/
-
+.DS_Store
+*.pyc
+.venv/
