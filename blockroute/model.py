@@ -49,6 +49,22 @@ class BlockGraph:
         for neighbor_name in self._edges.get(name, set()):
             yield self._blocks[neighbor_name]
 
+    def as_dict(self) -> Dict[str, Dict[str, Dict[str, str]]]:
+        """
+        Return a plain serialisable representation of the graph.
+
+        This is handy for debugging or quick-and-dirty exports.
+        """
+        blocks = {
+            name: {"metadata": dict(block.metadata)}
+            for name, block in self._blocks.items()
+        }
+        edges = {
+            source: sorted(targets)
+            for source, targets in self._edges.items()
+        }
+        return {"blocks": blocks, "edges": edges}
+
     def find_route(self, start: str, end: str) -> Optional[List[Block]]:
         """
         Find a simple route from start to end using breadth-first search.
@@ -73,4 +89,3 @@ class BlockGraph:
                     visited.add(neighbor)
                     queue.append(path + [neighbor])
         return None
-
